@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background: #0077b6;
+            color: white;
+            padding: 15px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+            width: 80%;
+            background: white;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+        }
+
+        th {
+            background: #0077b6;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        img {
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #023e8a;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📋 Complaint Dashboard</h1>
+
+<!-- 🔙 BACK BUTTON -->
+<div class="back-btn">
+    <a href="/">
+        <button>⬅ Back to Home</button>
+    </a>
+</div>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Image</th>
+    <th>Description</th>
+    <th>Location</th>
+</tr>
+
+{% for c in complaints %}
+<tr>
+    <td>{{ c[0] }}</td>
+
+    <!-- ✅ FIXED IMAGE PATH -->
+    <td>
+        <img src="{{ url_for('static', filename=c[1]) }}" width="120">
+    </td>
+
+    <td>{{ c[2] }}</td>
+    <td>{{ c[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

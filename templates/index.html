@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Beach Waste Detection</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            margin: 0;
+        }
+
+        h1 {
+            background: #0077b6;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #023e8a;
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #0096c7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #023e8a;
+        }
+
+        /* 🔥 MAIN ROW (IMAGE + TABLES) */
+        .top-section {
+            display: flex;
+            gap: 40px;
+            padding: 30px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .image-box {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .data-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 10px auto;
+            width: 90%;
+        }
+
+        th {
+            background: #0077b6;
+            color: white;
+            padding: 8px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        /* 🔥 GRAPH SECTION */
+        .graph-section {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .graph-container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 250px !important;
+        }
+
+        /* 🔥 CLEANLINESS */
+        .analysis-section {
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+
+        .progress-container {
+            width: 90%;
+            max-width: 600px;
+            margin: 15px auto;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 25px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 25px;
+        }
+
+        .waste { background: #e74c3c; }
+        .clean { background: #2ecc71; }
+
+        /* 🔥 MOBILE */
+        @media (max-width: 768px) {
+            .top-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* 🔥 GRAPH + ANALYSIS SIDE BY SIDE */
+        .bottom-section {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            margin: 30px;
+            flex-wrap: wrap;
+        }
+
+        .graph-container {
+            flex: 1;
+            min-width: 320px;
+            max-width: 500px;
+        }
+
+        .analysis-section {
+            flex: 1;
+            min-width: 320px;
+            max-width: 600px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .bottom-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌊 Beach Waste Detection System</h1>
+
+<div style="text-align:center; margin-top:10px;">
+
+    <!-- 🚨 Complaint Button -->
+    <a href="/complaint">
+        <button style="background:#e63946; margin-right:10px;">
+            🚨 Scan Complaint
+        </button>
+    </a>
+
+    <!-- 🛠️ Admin Button -->
+    <a href="/admin">
+        <button style="background:#2a9d8f;">
+            🛠️ Admin Panel
+        </button>
+    </a>
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Upload & Detect</button>
+</form>
+
+{% if image %}
+<div class="top-section">
+
+    <!-- IMAGE -->
+    <div class="image-box">
+        <h2>Detected Image</h2>
+        <img src="{{ image }}">
+    </div>
+
+    <!-- TABLES -->
+    <div class="data-box">
+
+        {% if table %}
+        <h2>Waste Count</h2>
+        {{ table | safe }}
+        {% endif %}
+
+        {% if summary %}
+        <h2>Category Summary</h2>
+        {{ summary | safe }}
+        {% endif %}
+
+    </div>
+
+</div>
+{% endif %}
+
+{% if labels or waste_percent %}
+<div class="bottom-section">
+
+    <!-- LEFT SIDE → GRAPH -->
+    {% if labels %}
+    <div class="graph-container">
+        <h2>Waste Distribution</h2>
+        <canvas id="wasteChart"></canvas>
+    </div>
+    {% endif %}
+
+    <!-- RIGHT SIDE → CLEANLINESS -->
+    {% if waste_percent %}
+    <div class="analysis-section">
+
+        <h2>Cleanliness Analysis</h2>
+
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th>Percentage</th>
+            </tr>
+            <tr>
+                <td>Waste Coverage</td>
+                <td>{{ waste_percent }}%</td>
+            </tr>
+            <tr>
+                <td>Clean Area</td>
+                <td>{{ clean_percent }}%</td>
+            </tr>
+        </table>
+
+        <div class="progress-container">
+            <div class="progress-bar waste" style="width: {{ waste_percent }}%">
+                Waste {{ waste_percent }}%
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar clean" style="width: {{ clean_percent }}%">
+                Clean {{ clean_percent }}%
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+{% endif %}
+
+<!-- CHART -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = {{ labels | tojson }};
+const data = {{ values | tojson }};
+
+const canvas = document.getElementById('wasteChart');
+
+if (canvas) {
+    new Chart(canvas, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Waste Count',
+                data: data,
+                borderColor: '#0077b6',
+                backgroundColor: 'rgba(0,119,182,0.2)',
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#e74c3c'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

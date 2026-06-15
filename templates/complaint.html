@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Complaint</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+            margin: 0;
+        }
+
+        /* HEADER */
+        h1 {
+            background: linear-gradient(90deg, #e63946, #ff6b6b);
+            color: white;
+            padding: 18px;
+            text-align: center;
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            background: #0077b6;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #023e8a;
+        }
+
+        /* FORM CONTAINER */
+        .container {
+            max-width: 420px;
+            margin: 20px auto 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* INPUTS */
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #0077b6;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,119,182,0.3);
+        }
+
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+
+        /* BUTTON */
+        button {
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            background: linear-gradient(90deg, #2a9d8f, #00b4d8);
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        /* IMAGE PREVIEW */
+        #preview {
+            margin-top: 15px;
+            display: none;
+        }
+
+        #preview img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* MOBILE */
+        @media (max-width: 480px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div style="
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        ">
+            {{ messages[0] }}
+        </div>
+
+        <script>
+            setTimeout(() => {
+                document.querySelector("div[style]").remove();
+            }, 3000);
+        </script>
+    {% endif %}
+{% endwith %}
+
+<body>
+
+<h1>🚨 Raise Waste Complaint</h1>
+
+<a href="/" class="back-btn">⬅ Back to Home</a>
+
+<div class="container">
+
+<form method="POST" enctype="multipart/form-data">
+
+    <!-- IMAGE UPLOAD -->
+    <input type="file" name="image" id="imageInput" required>
+
+    <!-- IMAGE PREVIEW -->
+    <div id="preview">
+        <img id="previewImg">
+    </div>
+
+    <!-- DESCRIPTION -->
+    <textarea name="description" placeholder="Describe the waste issue..." required></textarea>
+
+    <!-- LOCATION -->
+    <select name="location" required>
+        <option value="">Select Beach</option>
+        <option>Panambur Beach</option>
+        <option>Malpe Beach</option>
+        <option>Kapu Beach</option>
+        <option>Someshwara Beach</option>
+        <option>Tannirbhavi Beach</option>
+        <option>Gokarna Beach</option>
+        <option>Kudle Beach</option>
+        <option>Om Beach</option>
+    </select>
+
+    <!-- SUBMIT -->
+    <button type="submit">Submit Complaint</button>
+
+</form>
+
+</div>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+<script>
+document.getElementById("imageInput").onchange = function (event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+            document.getElementById("previewImg").src = reader.result;
+            document.getElementById("preview").style.display = "block";
+        };
+        reader.readAsDataURL(file);
+    }
+};
+</script>
+
+</body>
+</html>

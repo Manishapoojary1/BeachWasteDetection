@@ -1,0 +1,12 @@
+path: dataset
+
+train: train/images
+val: val/images
+
+names:
+  0: plastic
+  1: metal
+  2: paper
+  3: glass
+  4: organic
+  5: bag
