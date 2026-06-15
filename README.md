@@ -59,17 +59,6 @@ The project helps environmental authorities and organizations monitor beach poll
 
 ---
 
-## 🗑 Waste Categories
-
-* Plastic Bottles
-* Plastic Wrappers
-* Fishing Nets
-* Coconut Shells
-* Cans
-* Organic Waste
-* Other Beach Litter
-
----
 
 ## 📊 Output Generated
 
@@ -82,25 +71,7 @@ The project helps environmental authorities and organizations monitor beach poll
 
 ---
 
-## 📈 Future Enhancements
 
-* Drone-Based Beach Monitoring
-* Mobile Application Support
-* IoT Integration
-* Cloud Deployment
-* Advanced AI Models
-* Smart Environmental Dashboard
 
----
 
-## 👩‍💻 Author
 
-**Manisha P Poojary**
-MCA Final Year Project
-NMAM Institute of Technology, Nitte
-
----
-
-## 📜 License
-
-This project is developed for academic and educational purposes.
